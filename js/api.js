@@ -12,7 +12,7 @@
 (function () {
     "use strict";
 
-    const API_BASE = window.EFAIL_API_BASE || "http://localhost:8000/api";
+    const API_BASE = window.EFAIL_API_BASE || (window.location.origin + "/api");
     const TOKEN_KEY = "efail_token";
 
     let profilAktif = {};
