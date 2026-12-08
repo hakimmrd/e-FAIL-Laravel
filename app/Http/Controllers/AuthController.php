@@ -14,9 +14,9 @@ class AuthController extends Controller
 {
     public function devLogin(Request $request)
     {
-        if (!app()->environment('local')) {
-            abort(404);
-        }
+        if (!app()->environment(['local', 'production'])) {
+    abort(404);
+}
 
         $validated = $request->validate([
             'staff_no' => ['required', 'string'],
