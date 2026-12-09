@@ -601,15 +601,37 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         </select>
     </div>
 
-    <div class="field field--full">
-        <label>Tajuk Fail *</label>
-        <input type="text" placeholder="Masukkan tajuk fail" required>
-    </div>
+   
+<!-- TAJUK FAIL -->
+<div class="field field--full">
+    <label for="tajukFailUmum">Tajuk Fail *</label>
+    <input
+        type="text"
+        id="tajukFailUmum"
+        name="tajuk_fail"
+        placeholder="Masukkan atau pilih tajuk fail"
+        list="cadanganTajukFail"
+        autocomplete="off"
+        required
+    >
+    <datalist id="cadanganTajukFail"></datalist>
+</div>
 
-    <div class="field field--full">
-        <label>Deskripsi Fail *</label>
-        <input type="text" placeholder="Masukkan Deskripsi fail" required>
-    </div>
+<!-- DESKRIPSI FAIL -->
+<div class="field field--full">
+    <label for="deskripsiFailUmum">Deskripsi Fail *</label>
+    <input
+        type="text"
+        id="deskripsiFailUmum"
+        name="deskripsi_fail"
+        placeholder="Masukkan atau pilih deskripsi fail"
+        list="cadanganDeskripsiFail"
+        autocomplete="off"
+        required
+    >
+    <datalist id="cadanganDeskripsiFail"></datalist>
+</div>
+
 
     <div class="field">
         <label>Peringkat Fail *</label>
@@ -623,8 +645,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     </div>
 
     <div class="field">
-        <label>Tarikh Permohonan *</label>
-        <input type="date" value="2026-11-03" required>
+    <label>Tarikh Permohonan *</label>
+    <input type="date" id="tarikhPermohonan" required>
     </div>
 
     <div class="field">
