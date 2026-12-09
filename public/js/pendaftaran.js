@@ -158,7 +158,7 @@ function masukkanCadanganFail() {
    TARIKH PERMOHONAN DAN INISIALISASI
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+function jalankanInisialisasiPendaftaran() {
 
     // Tetapkan tarikh permohonan kepada tarikh hari ini.
     const tarikh = document.getElementById("tarikhPermohonan");
@@ -174,4 +174,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Aktifkan cadangan untuk Pembukaan Fail Umum sahaja.
     masukkanCadanganFail();
-});
+}
+
+// Pastikan inisialisasi berjalan walaupun DOMContentLoaded
+// telah berlaku sebelum JavaScript ini dimuatkan.
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        jalankanInisialisasiPendaftaran
+    );
+} else {
+    jalankanInisialisasiPendaftaran();
+}
