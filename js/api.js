@@ -12,7 +12,11 @@
 (function () {
     "use strict";
 
-    const API_BASE = window.EFAIL_API_BASE || (window.location.origin + "/api");
+    const API_BASE = window.EFAIL_API_BASE || (
+    window.location.port === "5501"
+        ? "http://127.0.0.1:8000/api"
+        : window.location.origin + "/api"
+);
     const TOKEN_KEY = "efail_token";
 
     let profilAktif = {};

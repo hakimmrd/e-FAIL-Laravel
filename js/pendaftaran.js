@@ -1,3 +1,4 @@
+
 /* ==========================================
    MODULE: PEMBUKAAN FAIL
    Permohonan Umum dan Peribadi menggunakan
@@ -12,10 +13,13 @@ function kumpulMaklumatBorangPendaftaran(form) {
     form.querySelectorAll(".field").forEach(field => {
         const label = field.querySelector("label");
         const input = field.querySelector("input, select, textarea");
+
         if (!label || !input) return;
 
         const namaAsal = label.textContent.replace("*", "").trim();
+
         bilanganLabel[namaAsal] = (bilanganLabel[namaAsal] || 0) + 1;
+
         const namaMedan = bilanganLabel[namaAsal] === 1
             ? namaAsal
             : `${namaAsal} (${bilanganLabel[namaAsal]})`;
@@ -42,17 +46,24 @@ function hantarPermohonanPendaftaran() {
         return;
     }
 
-    const kategori = form.id === "formPendaftaranPeribadi" ? "peribadi" : "umum";
+    const kategori = form.id === "formPendaftaranPeribadi"
+        ? "peribadi"
+        : "umum";
+
     const profil = dapatkanProfilPenggunaDemo();
     const maklumat = kumpulMaklumatBorangPendaftaran(form);
 
-    // Pastikan kategori permohonan jelas untuk proses kelulusan.
-    maklumat["Kategori Fail"] = kategori === "peribadi" ? "Fail Peribadi" : "Fail Umum";
+    maklumat["Kategori Fail"] = kategori === "peribadi"
+        ? "Fail Peribadi"
+        : "Fail Umum";
 
     const namaPemohon = maklumat["Maklumat Pemohon"] || profil.nama || "-";
+
     const permohonan = {
         id: "EF-PD-" + Date.now(),
-        modul: kategori === "peribadi" ? "Pembukaan Fail - Fail Peribadi" : "Pembukaan Fail - Fail Umum",
+        modul: kategori === "peribadi"
+            ? "Pembukaan Fail - Fail Peribadi"
+            : "Pembukaan Fail - Fail Umum",
         jenisTransaksi: "pembukaan-fail",
         kategori,
         kategoriFail: kategori,
@@ -69,25 +80,98 @@ function hantarPermohonanPendaftaran() {
         tarikhPermohonan: new Date().toLocaleString("ms-MY")
     };
 
-   if (!simpanPermohonan(permohonan)) return;
+    if (!simpanPermohonan(permohonan)) return;
 
     refreshPaparanPermohonan();
 
-// REFRESH NOTIFICATION COUNT
-if (typeof paparNotifikasi === "function") {
-    paparNotifikasi();
+    if (typeof paparNotifikasi === "function") {
+        paparNotifikasi();
+    }
+
+    alert(
+        "Permohonan Pembukaan Fail berjaya dihantar untuk pengesahan Pentadbir.\n\n" +
+        "Kategori: " + (kategori === "peribadi" ? "Fail Peribadi" : "Fail Umum") +
+        "\nNo. Rujukan: " + permohonan.id +
+        "\nStatus: " + permohonan.status
+    );
+
+    form.reset();
+
+    if (typeof isiMaklumatPemohonDalamBorang === "function") {
+        isiMaklumatPemohonDalamBorang(form);
+    }
 }
 
-alert(
-    "Permohonan Pembukaan Fail berjaya dihantar untuk pengesahan Pentadbir.\n\n" +
-    "Kategori: " + (kategori === "peribadi" ? "Fail Peribadi" : "Fail Umum") +
-    "\nNo. Rujukan: " + permohonan.id +
-    "\nStatus: " + permohonan.status
-);
 
-form.reset();
 
-if (typeof isiMaklumatPemohonDalamBorang === "function") {
-    isiMaklumatPemohonDalamBorang(form);
+/* ==========================================
+   CADANGAN KLASIFIKASI FAIL URUSAN AM
+   KHUSUS UNTUK PEMBUKAAN FAIL UMUM
+========================================== */
+
+function masukkanCadanganFail() {
+    const form = document.getElementById("formPendaftaran");
+
+    if (!form) return;
+
+    const senarai = window.KLASIFIKASI_FAIL_URUSAN_AM || [];
+
+    const tajukList = form.querySelector("#cadanganTajukFail");
+    const deskripsiList = form.querySelector("#cadanganDeskripsiFail");
+
+    if (!tajukList || !deskripsiList) return;
+
+    tajukList.innerHTML = "";
+    deskripsiList.innerHTML = "";
+
+    const tajukUnik = new Set();
+    const deskripsiUnik = new Set();
+
+    senarai
+        .filter(item => !item.terperingkat)
+        .forEach(item => {
+            if (item.tajuk && !tajukUnik.has(item.tajuk)) {
+                tajukUnik.add(item.tajuk);
+                tajukList.appendChild(new Option(item.tajuk));
+            }
+
+            (item.fail || []).forEach(fail => {
+                if (fail.nama && !deskripsiUnik.has(fail.nama)) {
+                    deskripsiUnik.add(fail.nama);
+                    deskripsiList.appendChild(new Option(fail.nama));
+                }
+            });
+        });
+
+    console.log(
+        "Cadangan klasifikasi fail dimuatkan:",
+        tajukUnik.size,
+        "tajuk dan",
+        deskripsiUnik.size,
+        "deskripsi."
+    );
 }
-}
+
+
+
+/* ==========================================
+   TARIKH PERMOHONAN DAN INISIALISASI
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Tetapkan tarikh permohonan kepada tarikh hari ini.
+    const tarikh = document.getElementById("tarikhPermohonan");
+
+    if (tarikh) {
+        const hariIni = new Date();
+
+        tarikh.value =
+            hariIni.getFullYear() + "-" +
+            String(hariIni.getMonth() + 1).padStart(2, "0") + "-" +
+            String(hariIni.getDate()).padStart(2, "0");
+    }
+
+    // Aktifkan cadangan untuk Pembukaan Fail Umum sahaja.
+    masukkanCadanganFail();
+});
