@@ -16,6 +16,8 @@
     'naik-taraf': ['Pengguna', 'Pentadbir', 'Penyelaras'],
     'pergerakan': ['Pengguna', 'Pentadbir', 'Penyelaras'],
     'permohonan': ['Pengguna', 'Pentadbir', 'Penyelaras'],
+    'Senarai-umum': ['Pengguna', 'Pentadbir', 'Penyelaras'],
+    'Senarai-peribadi': ['Pengguna', 'Pentadbir', 'Penyelaras'],
     'buka-peribadi': ['Pengguna', 'Pentadbir', 'Penyelaras'],
     'jilid-barup': ['Pengguna', 'Pentadbir', 'Penyelaras'],
     'naik-tarafp': ['Pengguna', 'Pentadbir', 'Penyelaras'],

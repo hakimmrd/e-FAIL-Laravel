@@ -1609,3 +1609,18 @@ body.approval-modal-open{overflow:hidden}
     padding: 14px;
     border-radius: 9px;
 }
+/* Senarai Fail Umum / Peribadi: empat tindakan dalam satu sel jadual */
+.senarai-tindakan {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 6px;
+    justify-content: end;
+    width: max-content;
+    margin-left: auto;
+}
+
+.senarai-tindakan button {
+    padding: 5px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+}

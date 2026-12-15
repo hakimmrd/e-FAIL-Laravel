@@ -444,6 +444,8 @@
             panggil("paparJadualJilid", k);
             panggil("paparJadualNaikTaraf", k);
         });
+        panggil("paparSenaraiFailUmum");
+        panggil("paparSenaraiFailPeribadi");
         panggil("paparPilihanPemindahan");
         panggil("paparSenaraiPelupusan");
         isiTahunLaporan();

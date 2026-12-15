@@ -15,7 +15,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
   <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
     <div class="sidebar__brand">
       <div class="sidebar__crest">
-    <img src="logo.jpg" alt="Logo Jabatan Perdana Menteri">
+    <img src="logo.png" alt="Logo Jabatan Perdana Menteri">
 </div>
       <div class="sidebar__brand-name">Jabatan Perdana Menteri</div>
       <div class="sidebar__brand-sub">(PAJPM)</div>
@@ -51,6 +51,10 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
     <div class="sidebar__submenu sidebar__submenu--level1">
 
+        <a class="sidebar__sublink" href="#Senaraifailumum" data-page="Senarai-umum">
+                    Senarai Fail Umum
+                </a>
+
         <!-- PERMOHONAN -->
         <div class="sidebar__group">
 
@@ -60,6 +64,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             </a>
 
             <div class="sidebar__submenu">
+                 
                 <a class="sidebar__sublink" href="#bukafailumum" data-page="buka-umum">
                     Pembukaan Fail Baharu
                 </a>
@@ -99,6 +104,10 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
     <div class="sidebar__submenu sidebar__submenu--level1">
 
+        <a class="sidebar__sublink" href="#Senaraifailperibadi" data-page="Senarai-peribadi">
+                    Senarai Fail Peribadi
+                </a>
+
         <!-- PERMOHONAN -->
         <div class="sidebar__group">
 
@@ -108,6 +117,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             </a>
 
             <div class="sidebar__submenu">
+                 
                 <a class="sidebar__sublink" href="#bukafailperibadi" data-page="buka-peribadi">
                     Pembukaan Fail Baharu
                 </a>
@@ -170,7 +180,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
       <button class="topbar__hamburger" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div class="topbar__identity">
        <div class="topbar__logo">
-    <img src="logo.jpg" alt="Logo JPM">
+    <img src="logo.png" alt="Logo JPM">
 </div>
         <div><div class="topbar__title">SISTEM E-FAIL 2.0</div><div class="topbar__subtitle">Pengurusan Rekod PAJPM | Pentadbiran Am, JPM</div></div>
       </div>
@@ -440,8 +450,88 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         <img src="profile.jpg" alt="Gambar profil pengguna"></div><div class="profile-card__name">MUHAMMAD HAKIM BIN YUSNIZAM</div><span class="pill">Pentadbir</span><div class="profile-badges"><div class="profile-badge">🏅<strong>Pengguna Berdaftar</strong></div><div class="profile-badge">▣<strong>SPR</strong></div><div class="profile-badge">▦<strong>Aktif</strong></div></div><div class="profile-card__meta">Jabatan Perdana Menteri<br>Bahagian Pentadbiran Am</div></div><div class="profile-card__details"><h3>PERTANTANGAN</h3><p>Jabatan Perdana Menteri<br>Maklumat pengguna dan pengesahan akaun<br>✓ Akaun pengguna telah disahkan</p></div></section>
 </section>
 
-      
-     <!-- MODULE: NAIK TARAF -->
+<!-- MODULE: SENARAI FAIL UMUM -->
+<section class="page" id="page-Senarai-umum">
+    <div class="page-heading">
+        <div class="page-heading__left">
+            <div class="page-heading__icon">
+                <i class="bi bi-file-earmark-plus-fill"></i>
+            </div>
+            <div>
+                <h1 class="page-heading__title">Senarai Fail - Fail Umum</h1>
+                <div class="page-heading__subtitle">Cari dan pilih fail umum</div>
+            </div>
+        </div>
+        <button class="button button--light" data-go="laporan">
+            ☷ Senarai Fail
+        </button>
+    </div>
+
+    <div class="jp-table-card">
+        <div class="jp-table-toolbar">
+            <div class="jp-search">
+                <i class="bi bi-search"></i>
+                <input type="search" id="carianSenaraiFailUmum"
+                    placeholder="Cari no. fail, tajuk atau lokasi...">
+            </div>
+
+            <select id="filterBahagianSenaraiFailUmum" class="jp-filter">
+                <option value="">Semua Bahagian</option>
+                <option value="SPR">SPR</option>
+                <option value="BSM">BSM</option>
+            </select>
+        </div>
+
+        <div class="jp-table-wrapper">
+            <table class="jp-table">
+                <thead>
+                    <tr>
+                        <th>NO. FAIL</th>
+                        <th>TAJUK FAIL</th>
+                        <th>PERINGKAT</th>
+                        <th>LOKASI</th>
+                        <th>JILID</th>
+                        <th>TINDAKAN</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodySenaraiFailUmum"></tbody>
+            </table>
+
+            <div id="senaraiFailUmumKosong" class="jp-empty" hidden>
+                Taip untuk mencari rekod
+            </div>
+        </div>
+
+        <div class="jp-table-footer">
+            <span id="jumlahSenaraiFailUmum">0 rekod</span>
+            <span>Senarai Fail Umum</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODULE: SENARAI FAIL PERIBADI -->
+<section class="page" id="page-Senarai-peribadi">
+    <div class="page-heading">
+        <div class="page-heading__left"><div class="page-heading__icon"><i class="bi bi-person-video2"></i></div><div><h1 class="page-heading__title">Senarai Fail - Fail Peribadi</h1><div class="page-heading__subtitle">Cari dan pilih fail peribadi</div></div></div>
+        <button class="button button--light" data-go="laporan">☷ Senarai Fail</button>
+    </div>
+    <div class="jp-table-card">
+        <div class="jp-table-toolbar">
+            <div class="jp-search"><i class="bi bi-search"></i><input type="search" id="carianSenaraiFailPeribadi" placeholder="Cari no. fail, tajuk atau lokasi..."></div>
+            <select id="filterBahagianSenaraiFailPeribadi" class="jp-filter"><option value="">Semua Bahagian</option><option value="SPR">SPR</option><option value="BSM">BSM</option></select>
+        </div>
+        <div class="jp-table-wrapper">
+            <table class="jp-table">
+                <thead><tr><th>NO. FAIL</th><th>TAJUK FAIL</th><th>PERINGKAT</th><th>LOKASI</th><th>JILID</th><th>TINDAKAN</th></tr></thead>
+                <tbody id="tbodySenaraiFailPeribadi"></tbody>
+            </table>
+            <div id="senaraiFailPeribadiKosong" class="jp-empty" hidden>Tiada rekod fail peribadi dijumpai.</div>
+        </div>
+        <div class="jp-table-footer"><span id="jumlahSenaraiFailPeribadi">0 rekod</span><span>Senarai Fail Peribadi</span></div>
+    </div>
+</section>
+
+<!-- MODULE: NAIK TARAF -->
 
 <!-- MODULE: PENGEMASKINIAN FAIL UMUM -->
 <section class="page" id="page-naik-taraf">
@@ -982,7 +1072,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 <div class="jp-form-section">
     <h3>Maklumat Penutupan Fail</h3>
                 <div class="jp-form-grid">
-                    <div class="field"><label for="jpbilanganlampiranPeribadi">Bilangan Lampiran*</label><input id="jpbilanganlampiranPeribadi" required></div>
+                    <div class="field"><label for="jpbilanganlampiranPeribadi">Bilangan Lampiran</label><input id="jpbilanganlampiranPeribadi"></div>
                     <div class="field"><label for="jpjawatanPeribadi">Jawatan*</label><select id="jpjawatanPeribadi" required><option value="">-- Pilih Jawatan --</option><option value="Pengarah">Pengarah</option><option value="Timbalan Pengarah">Timbalan Pengarah</option><option value="Ketua Penolong Pengarah">Ketua Penolong Pengarah</option><option value="Penolong Pengarah">Penolong Pengarah</option><option value="Pegawai">Pegawai</option><option value="Penolong Pegawai">Penolong Pegawai</option><option value="Pembantu Tadbir">Pembantu Tadbir</option><option value="Lain-lain">Lain-lain</option></select></div>
                     <div class="field"><label for="jpdatefirstcontentPeribadi">Tarikh Kandungan Pertama*</label> <input type="date" id="jpdatefirstcontentPeribadi" required></div>
                     <div class="field"><label for="jpdatelastcontentPeribadi">Tarikh Kandungan Terakhir*</label><input type="date" id="jpdatelastcontentPeribadi" required></div>
@@ -1536,5 +1626,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 <script src="js/notifikasi.js"></script>
 <script src="js/pelupusan.js"></script>
 <script src="js/api.js"></script>
+<script src="js/SenaraiUmum.js"></script>
+<script src="js/SenaraiPeribadi.js"></script>
 </body>
 </html>
